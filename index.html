@@ -168,11 +168,13 @@
 </style>
 
 <style>
-  /* ===== الشريط الثابت ميغطيش الكروت ===== */
+  /* ===== الشريط الثابت: يتصغّر وانت طالع، ويستخبى وانت بتنزل ===== */
   html{scroll-padding-top:70px}
+  .toolbar{transition:transform .16s ease-out,opacity .16s ease-out;will-change:transform}
   .toolbar.compact{padding:6px 0 6px}
   .toolbar.compact .chips{display:none}
   .toolbar.compact .search input{height:42px;font-size:15px}
+  .toolbar.hidden{transform:translateY(-115%);opacity:0;pointer-events:none}
 </style>
 </head>
 <body>
@@ -613,15 +615,17 @@ render();
 
 
 <script>
-/* الشريط الثابت يتصغّر وانت بتنزل عشان الأرقام تفضل ظاهرة */
+/* الشريط الثابت: يستخبى وانت بتنزل، ويرجع مصغّر وانت طالع */
 (function(){
   var tb=document.querySelector('.toolbar'); if(!tb) return;
-  var ticking=false;
+  var lastY=window.scrollY||window.pageYOffset||0, ticking=false;
   function apply(){
     var y=window.scrollY||window.pageYOffset||0;
-    if(y>90){ if(!tb.classList.contains('compact')) tb.classList.add('compact'); }
-    else if(y<40){ if(tb.classList.contains('compact')) tb.classList.remove('compact'); }
-    ticking=false;
+    var down=(y-lastY)>4, up=(lastY-y)>4;
+    if(y<40){ tb.classList.remove('hidden'); tb.classList.remove('compact'); }
+    else if(down){ tb.classList.add('hidden'); }
+    else if(up){ tb.classList.remove('hidden'); tb.classList.add('compact'); }
+    lastY=y; ticking=false;
   }
   window.addEventListener('scroll', function(){ if(!ticking){ ticking=true; requestAnimationFrame(apply); } }, {passive:true});
   apply();
