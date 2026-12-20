@@ -172,15 +172,17 @@
   html{scroll-padding-top:62px}
   .toolbar{display:flex;flex-direction:row;align-items:center;gap:8px;
            padding:8px 0;margin-top:8px}
-  .toolbar .search{flex:1 1 42%;min-width:104px}
+  .toolbar .search{flex:0 0 132px;min-width:0}
   .toolbar .search svg{width:15px;height:15px;inset-inline-start:11px}
   .toolbar .search input{height:38px;border-radius:11px;font-size:13px;padding:0 32px 0 30px}
   .toolbar .search .clear{width:30px;height:30px;min-height:30px;font-size:15px;inset-inline-end:3px}
-  .toolbar .chips{flex:1 1 58%;min-width:0;display:flex;flex-wrap:nowrap;gap:6px;
+  .toolbar .chips{flex:1 1 auto;min-width:0;display:flex;flex-wrap:nowrap;gap:5px;
                   margin:0;padding:2px 0;overflow-x:auto;overflow-y:hidden;
-                  scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch}
+                  scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;
+                  -webkit-mask-image:linear-gradient(to left,#000 0,#000 calc(100% - 16px),transparent 100%);
+                  mask-image:linear-gradient(to left,#000 0,#000 calc(100% - 16px),transparent 100%)}
   .toolbar .chips::-webkit-scrollbar{display:none}
-  .toolbar .chip{flex:0 0 auto;min-height:34px;padding:5px 10px;font-size:12.5px;gap:5px;font-weight:800}
+  .toolbar .chip{flex:0 0 auto;min-height:32px;padding:4px 9px;font-size:12px;gap:5px;font-weight:800}
   .toolbar .chip .n{font-size:11px;padding:0 6px}
   .toolbar .result-line{display:none}
   .toolbar + .result-line{margin:8px 2px 0}
@@ -629,6 +631,7 @@ render();
   var tb=document.querySelector('.toolbar'); if(!tb) return;
   var rl=tb.querySelector('.result-line');
   if(rl && rl.parentNode===tb){ tb.parentNode.insertBefore(rl, tb.nextSibling); }
+  var q=tb.querySelector('#q'); if(q){ q.placeholder='ابحث بالاسم…'; }
 })();
 </script>
 </body>
