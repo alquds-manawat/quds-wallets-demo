@@ -459,7 +459,7 @@ function render(){
       if (state.filter === "all" && p.items[0].g.id !== g.id) return false;
       return hit(p, q, qDigits);
     });
-    if (!rows.length && !(state.filter === "all" && groupTotal > 0 && !q)) return;
+    if (!rows.length) return;
     shownTotal += rows.length;
 
     var sec = document.createElement("section");
@@ -474,14 +474,6 @@ function render(){
     if (g.note){
       var note = document.createElement("p"); note.className = "group-note"; note.innerHTML = g.note;
       sec.appendChild(note);
-    }
-
-    if (!rows.length){
-      var emp = document.createElement("p"); emp.className = "group-empty";
-      emp.textContent = "أرقام " + providerShort(g) + " هي نفس الأرقام اللي فوق في المحافظ التانية — ظاهرة مرة واحدة، وزرار التحويل من " + providerShort(g) + " موجود على نفس الكارت.";
-      sec.appendChild(emp);
-      groupsEl.appendChild(sec);
-      return;
     }
 
     var list = document.createElement("div"); list.className = "list";
